@@ -22,6 +22,9 @@ from exp_calculus_2_content import exp_calculus_2_blocks  # noqa: E402
 from trig_calculus_1_content import trig_calculus_1_blocks  # noqa: E402
 from trig_calculus_2_content import trig_calculus_2_blocks  # noqa: E402
 from trig_calculus_3_content import trig_calculus_3_blocks  # noqa: E402
+from trig_calculus_4_content import trig_calculus_4_blocks  # noqa: E402
+from trig_calculus_5_content import trig_calculus_5_blocks  # noqa: E402
+from inv_trig_calculus_1_content import inv_trig_calculus_1_blocks  # noqa: E402
 
 MATH_SCRIPT = """
   <script>
@@ -363,6 +366,9 @@ def main() -> None:
         + trig_calculus_1_blocks()
         + trig_calculus_2_blocks()
         + trig_calculus_3_blocks()
+        + trig_calculus_4_blocks()
+        + trig_calculus_5_blocks()
+        + inv_trig_calculus_1_blocks()
     )
     enhanced, toc = enhance_blocks(blocks)
     html = page(
