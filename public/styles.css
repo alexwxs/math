@@ -180,6 +180,17 @@ a {
   font-weight: 650;
 }
 
+.toc-term > a {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.toc-term > .toc-lessons {
+  margin: 0.35rem 0 0.65rem 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+
 .toc-section > a {
   color: var(--ink);
   font-weight: 650;
@@ -226,6 +237,27 @@ a {
   letter-spacing: -0.02em;
 }
 
+.year-content h1.term {
+  margin: 2.75rem 0 0.75rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  letter-spacing: -0.01em;
+  scroll-margin-top: 4.5rem;
+}
+
+.year-content h1.term:first-of-type {
+  margin-top: 1.25rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.year-content .term-placeholder {
+  color: var(--muted);
+  font-style: italic;
+  margin: 0.35rem 0 1.5rem;
+}
+
 .year11 h1.section,
 .year-content h1.section {
   margin: 2.5rem 0 1rem;
@@ -236,7 +268,8 @@ a {
 }
 
 .year11 h1.section:first-of-type,
-.year-content h1.section:first-of-type {
+.year-content h1.section:first-of-type,
+.year-content h1.term + h1.section {
   border-top: 0;
   padding-top: 0;
 }

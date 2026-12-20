@@ -32,13 +32,37 @@ HEADING_RE = re.compile(
 )
 
 
+def _render_section_toc(sec: dict) -> str:
+    if sec.get("is_question"):
+        return (
+            f'<li class="toc-q"><a href="#{sec["id"]}">{escape(sec["title"])}</a></li>'
+        )
+    kids = "".join(
+        f'<li><a href="#{q["id"]}">{escape(q["title"])}</a></li>'
+        for q in sec["questions"]
+    )
+    nested = f"<ul>{kids}</ul>" if kids else ""
+    return (
+        f'<li class="toc-section"><a href="#{sec["id"]}">{escape(sec["title"])}</a>'
+        f"{nested}</li>"
+    )
+
+
 def enhance_blocks(blocks: list[str]) -> tuple[list[str], str]:
     """Add heading ids, wrap solutions in <details>, build left-panel TOC."""
     used_slugs: dict[str, int] = {}
+    toc_terms: list[dict] = []
     toc_sections: list[dict] = []
+    current_term: dict | None = None
     current_section: dict | None = None
     out: list[str] = []
     i = 0
+
+    def add_section(sec: dict) -> None:
+        if current_term is not None:
+            current_term["sections"].append(sec)
+        else:
+            toc_sections.append(sec)
 
     while i < len(blocks):
         block = blocks[i]
@@ -57,11 +81,20 @@ def enhance_blocks(blocks: list[str]) -> tuple[list[str], str]:
         if cm:
             classes = cm.group(1)
 
+        if tag == "h1" and "term" in classes:
+            tid = slugify(text, used_slugs)
+            out.append(f'<{tag} class="{classes}" id="{tid}">{inner}</{tag}>')
+            current_term = {"id": tid, "title": text, "sections": []}
+            toc_terms.append(current_term)
+            current_section = None
+            i += 1
+            continue
+
         if tag == "h1" and "section" in classes:
             sid = slugify(text, used_slugs)
             out.append(f'<{tag} class="{classes}" id="{sid}">{inner}</{tag}>')
             current_section = {"id": sid, "title": text, "questions": []}
-            toc_sections.append(current_section)
+            add_section(current_section)
             i += 1
             continue
 
@@ -70,7 +103,7 @@ def enhance_blocks(blocks: list[str]) -> tuple[list[str], str]:
             if current_section is not None:
                 current_section["questions"].append({"id": qid, "title": text})
             else:
-                toc_sections.append(
+                add_section(
                     {"id": qid, "title": text, "questions": [], "is_question": True}
                 )
             out.append(f'<{tag} class="{classes}" id="{qid}">{inner}</{tag}>')
@@ -103,20 +136,18 @@ def enhance_blocks(blocks: list[str]) -> tuple[list[str], str]:
         i += 1
 
     toc_items: list[str] = []
-    for sec in toc_sections:
-        if sec.get("is_question"):
+    if toc_terms:
+        for term in toc_terms:
+            kids = "".join(_render_section_toc(sec) for sec in term["sections"])
+            nested = f'<ol class="toc-lessons">{kids}</ol>' if kids else ""
             toc_items.append(
-                f'<li class="toc-q"><a href="#{sec["id"]}">{escape(sec["title"])}</a></li>'
+                f'<li class="toc-term"><a href="#{term["id"]}">{escape(term["title"])}</a>'
+                f"{nested}</li>"
             )
-            continue
-        kids = "".join(
-            f'<li><a href="#{q["id"]}">{escape(q["title"])}</a></li>'
-            for q in sec["questions"]
-        )
-        nested = f"<ul>{kids}</ul>" if kids else ""
-        toc_items.append(
-            f'<li class="toc-section"><a href="#{sec["id"]}">{escape(sec["title"])}</a>{nested}</li>'
-        )
+        # Any stray sections before the first term (should be rare)
+        toc_items.extend(_render_section_toc(sec) for sec in toc_sections)
+    else:
+        toc_items.extend(_render_section_toc(sec) for sec in toc_sections)
 
     toc = (
         '<nav class="toc" aria-label="Index">'

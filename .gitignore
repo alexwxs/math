@@ -7,6 +7,9 @@ __pycache__/
 *.pyc
 *.pyo
 
+# Source PDFs (local copies; do not commit)
+content/sources/
+
 # Scratch / OCR working files (not part of the site)
 _content_dump.txt
 _patch_inspect.py
@@ -14,6 +17,7 @@ scripts/_crop_*.py
 scripts/_extract_*.py
 content/**/_ocr*/
 content/**/_ocr_crops/
+content/**/_rename_titles/
 content/**/media/_*.png
 content/**/media/pdf_*.png
 content/year7/media/t3_hw7_*

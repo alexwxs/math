@@ -18,12 +18,13 @@ Open [http://localhost:2026/year11](http://localhost:2026/year11).
 |------|---------|
 | `/` | Home |
 | `/year11/` | Year 11 (from docx) |
-| `/year12/` | Year 12 — Vector Geometry (1), … |
+| `/year12/` | Year 12 by term (2026 T3–T4, 2027 T1–T2) |
 
 ## Content source
 
 - Year 11: `content/Questions_and_Solutions.docx`
 - Year 12: `scripts/build-year12.py` (chapter content) + `content/year12/media/`
+- Source PDFs (local only, gitignored): `content/sources/`
 
 Rebuild HTML:
 
