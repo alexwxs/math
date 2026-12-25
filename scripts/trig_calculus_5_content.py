@@ -118,48 +118,53 @@ def trig_calculus_5_blocks() -> list[str]:
         '<h2 class="question">Exercise 3 — Question 1</h2>',
         question_box(
             p(
-                r"(a) Given that $\sin x>\dfrac{2x}{\pi}$ for $0<x<\dfrac{\pi}{2}$, explain why "
+                r"(a) Given that $\sin x>\dfrac{2x}{\pi}$ for $0 \lt x \lt \dfrac{\pi}{2}$, explain why "
                 r"$\displaystyle\int_0^{\pi/2}e^{-\sin x}\,dx"
-                r"<\int_0^{\pi/2}e^{-2x/\pi}\,dx$."
+                r" \lt \int_0^{\pi/2}e^{-\frac{2x}{\pi}}\,dx$. <em>(HSC)</em>"
             ),
             p(
                 r"(b) Show that "
-                r"$\displaystyle\int_0^{\pi}e^{-\sin x}\,dx"
-                r"=2\int_0^{\pi/2}e^{-\sin x}\,dx$."
+                r"$\displaystyle\int_{\pi/2}^{\pi}e^{-\sin x}\,dx"
+                r"=\int_0^{\pi/2}e^{-\sin x}\,dx$."
             ),
             p(
-                r"(c) Hence show that "
+                r"(c) Hence, show that "
                 r"$\displaystyle\int_0^{\pi}e^{-\sin x}\,dx"
-                r"<\dfrac{\pi(e-1)}{e}$."
+                r"<\dfrac{\pi}{e}(e-1)$."
             ),
         ),
         '<h3 class="solution">Solution (a)</h3>',
         p(
-            r"From $\sin x>\dfrac{2x}{\pi}$ we have $-\sin x<-\dfrac{2x}{\pi}$. "
-            r"The exponential is increasing, so $e^{-\sin x}<e^{-2x/\pi}$ on "
+            r"From $\sin x>\dfrac{2x}{\pi}$ we have $-\sin x \lt -\dfrac{2x}{\pi}$. "
+            r"The exponential is increasing, so $e^{-\sin x} \lt e^{-2x/\pi}$ on "
             r"$\bigl(0,\tfrac{\pi}{2}\bigr)$. Integrating preserves the inequality."
         ),
         '<h3 class="solution">Solution (b)</h3>',
-        p(r"Split $\displaystyle\int_0^{\pi}=\int_0^{\pi/2}+\int_{\pi/2}^{\pi}$. In the second integral put $u=\pi-x$:"),
+        p(
+            r"Put $u=\pi-x$, so $du=-dx$; when $x=\dfrac{\pi}{2}$, $u=\dfrac{\pi}{2}$ and when "
+            r"$x=\pi$, $u=0$. Also $\sin(\pi-u)=\sin u$."
+        ),
         eq(
             r"\int_{\pi/2}^{\pi}e^{-\sin x}\,dx"
             r"=\int_{\pi/2}^{0}e^{-\sin(\pi-u)}(-du)"
             r"=\int_0^{\pi/2}e^{-\sin u}\,du"
+            r"=\int_0^{\pi/2}e^{-\sin x}\,dx"
         ),
-        eq(r"\int_0^{\pi}e^{-\sin x}\,dx=2\int_0^{\pi/2}e^{-\sin x}\,dx"),
         '<h3 class="solution">Solution (c)</h3>',
-        eq(
-            r"\int_0^{\pi/2}e^{-2x/\pi}\,dx"
-            r"=\left[-\dfrac{\pi}{2}e^{-2x/\pi}\right]_0^{\pi/2}"
-            r"=\dfrac{\pi}{2}\left(1-e^{-1}\right)"
-            r"=\dfrac{\pi(e-1)}{2e}"
-        ),
-        p(r"From (a) and (b),"),
+        p(r"Split the integral and use (b):"),
         eq(
             r"\int_0^{\pi}e^{-\sin x}\,dx"
-            r"<2\cdot\dfrac{\pi(e-1)}{2e}"
-            r"=\dfrac{\pi(e-1)}{e}"
+            r"=\int_0^{\pi/2}e^{-\sin x}\,dx+\int_{\pi/2}^{\pi}e^{-\sin x}\,dx"
+            r"=2\int_0^{\pi/2}e^{-\sin x}\,dx"
         ),
+        p(r"By (a), this is less than"),
+        eq(
+            r"2\int_0^{\pi/2}e^{-\frac{2x}{\pi}}\,dx"
+            r"=2\left[-\dfrac{\pi}{2}e^{-\frac{2x}{\pi}}\right]_0^{\pi/2}"
+            r"=\pi\left(1-e^{-1}\right)"
+            r"=\dfrac{\pi}{e}(e-1)"
+        ),
+        eq(r"\therefore\ \int_0^{\pi}e^{-\sin x}\,dx<\dfrac{\pi}{e}(e-1)"),
         '<h2 class="question">Exercise 3 — Question 2</h2>',
         question_box(
             p(
@@ -186,10 +191,30 @@ def trig_calculus_5_blocks() -> list[str]:
         ),
         '<h3 class="solution">Solution (a)</h3>',
         p(
-            r"Approximate the curve by polygonal chords. A small segment with $\Delta x$ has "
-            r"length $\sqrt{(\Delta x)^2+(\Delta y)^2}=\sqrt{1+(\Delta y/\Delta x)^2}\,\Delta x$. "
-            r"In the limit this becomes $\displaystyle\int_a^{b}\sqrt{1+(y')^2}\,dx$."
+            r"Assume $f'$ is continuous on $[a,b]$. Divide $[a,b]$ into $n$ pieces "
+            r"$a=x_0 \lt x_1 \lt \cdots \lt x_n=b$, with $\Delta x_i=x_i-x_{i-1}$ and "
+            r"$\Delta y_i=f(x_i)-f(x_{i-1})$."
         ),
+        p(
+            r"The chord joining the endpoints of the $i$-th piece has length "
+            r"$\ell_i=\sqrt{(\Delta x_i)^2+(\Delta y_i)^2}$. By the Mean Value Theorem, "
+            r"$\Delta y_i=f'(c_i)\,\Delta x_i$ for some $c_i\in(x_{i-1},x_i)$, so"
+        ),
+        eq(r"\ell_i=\sqrt{1+f'(c_i)^2}\,\Delta x_i"),
+        p(
+            r"The length of the inscribed polygon is therefore a Riemann sum for "
+            r"$g(x)=\sqrt{1+f'(x)^2}$:"
+        ),
+        eq(r"L_n=\sum_{i=1}^{n}\sqrt{1+f'(c_i)^2}\,\Delta x_i."),
+        p(
+            r"Since $f'$ is continuous, $g$ is continuous on $[a,b]$, so $g$ is integrable. "
+            r"As $n\to\infty$ with $\max\Delta x_i\to 0$, the Riemann sums $L_n$ converge to "
+            r"$\displaystyle\int_a^{b}g(x)\,dx$, whatever the choice of $c_i$."
+        ),
+        p(
+            r"The arc length is defined as the limit of these inscribed polygon lengths, so"
+        ),
+        eq(r"L=\int_a^{b}\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx."),
         '<h3 class="solution">Solution (b)(i)</h3>',
         p(
             r"After rolling through angle $\theta$, the centre is at $(r\theta,r)$. "
@@ -228,6 +253,7 @@ def trig_calculus_5_blocks() -> list[str]:
             r"=r\int_0^{2\pi}\sqrt{2-2\cos\theta}\,d\theta"
             r"=r\int_0^{2\pi}2\left|\sin\dfrac{\theta}{2}\right|\,d\theta"
             r"=4r\int_0^{\pi}\sin\dfrac{\theta}{2}\,d\theta"
-            r"=8r"
+            r"=4r\left[-2\cos\dfrac{\theta}{2}\right]_0^{\pi}"
+            r"=4r\bigl(0-(-2)\bigr)=8r"
         ),
     ]
