@@ -84,15 +84,34 @@ def trig_calculus_5_blocks() -> list[str]:
         ),
         '<h3 class="solution">Solution</h3>',
         p(r"Rewrite the second circle as $(x-4)^2+y^2=16$. Both have radius $4$; centres at $(0,0)$ and $(4,0)$."),
-        p(r"Intersection: $x^2+y^2=8x\Rightarrow x=2$ (the common chord is $x=2$). At $x=2$, $y=\pm\sqrt{12}=\pm 2\sqrt{3}$."),
+        p(r"Intersection: subtracting the equations gives $8x=16\Rightarrow x=2$, so the common chord is $x=2$. At $x=2$, $y^2=12$, so $y=\pm 2\sqrt{3}$."),
         p(
-            r"Rotate about the chord $x=2$. Using washers parallel to the chord (or Pappus / "
-            r"shift $X=x-2$): each circle contributes a spherical segment of height $h=2$ "
-            r"from a sphere of radius $R=4$."
+            r"The common region is symmetric about the chord $x=2$, so rotating it about "
+            r"$x=2$ gives the same solid as rotating only the right half "
+            r"$2\le x\le\sqrt{16-y^2}$ (the part inside $x^2+y^2=16$)."
         ),
-        p(r"Volume of one spherical segment: $V=\dfrac{1}{3}\pi h^2(3R-h)=\dfrac{1}{3}\pi\cdot 4\cdot(12-2)=\dfrac{40\pi}{3}$."),
-        p(r"The common region generates the sum of the two equal segments (lens rotated about its chord):"),
-        eq(r"V=2\cdot\dfrac{40\pi}{3}=\dfrac{80\pi}{3}"),
+        p(r"Slice perpendicular to the axis (horizontal discs). At height $y$ the disc radius is the distance from $x=2$ to the circle:"),
+        eq(r"r(y)=\sqrt{16-y^2}-2,\qquad -2\sqrt{3}\le y\le 2\sqrt{3}"),
+        p(r"Using symmetry in $y$,"),
+        eq(
+            r"V=2\pi\int_0^{2\sqrt{3}}\left(\sqrt{16-y^2}-2\right)^2dy"
+            r"=2\pi\int_0^{2\sqrt{3}}\left(20-y^2-4\sqrt{16-y^2}\right)dy"
+        ),
+        p(r"First part:"),
+        eq(r"\int_0^{2\sqrt{3}}(20-y^2)\,dy=\left[20y-\dfrac{y^3}{3}\right]_0^{2\sqrt{3}}=40\sqrt{3}-8\sqrt{3}=32\sqrt{3}"),
+        p(r"Second part: put $y=4\sin\theta$, $dy=4\cos\theta\,d\theta$; $y=2\sqrt{3}\Rightarrow\theta=\dfrac{\pi}{3}$."),
+        eq(
+            r"\int_0^{2\sqrt{3}}\sqrt{16-y^2}\,dy"
+            r"=16\int_0^{\pi/3}\cos^2\theta\,d\theta"
+            r"=8\left[\theta+\dfrac{1}{2}\sin 2\theta\right]_0^{\pi/3}"
+            r"=\dfrac{8\pi}{3}+2\sqrt{3}"
+        ),
+        p(r"Therefore"),
+        eq(
+            r"V=2\pi\left(32\sqrt{3}-4\left(\dfrac{8\pi}{3}+2\sqrt{3}\right)\right)"
+            r"=2\pi\left(24\sqrt{3}-\dfrac{32\pi}{3}\right)"
+            r"=\dfrac{16\pi}{3}\left(9\sqrt{3}-4\pi\right)\approx 50.6"
+        ),
         # ---------- Exercise 3 ----------
         '<h2 class="question">Exercise 3 — Question 1</h2>',
         question_box(
