@@ -102,7 +102,9 @@ def trig_calculus_5_blocks() -> list[str]:
         p(r"Second part: put $y=4\sin\theta$, $dy=4\cos\theta\,d\theta$; $y=2\sqrt{3}\Rightarrow\theta=\dfrac{\pi}{3}$."),
         eq(
             r"\int_0^{2\sqrt{3}}\sqrt{16-y^2}\,dy"
+            r"=\int_0^{\pi/3}4\cos\theta\cdot 4\cos\theta\,d\theta"
             r"=16\int_0^{\pi/3}\cos^2\theta\,d\theta"
+            r"=8\int_0^{\pi/3}(1+\cos 2\theta)\,d\theta"
             r"=8\left[\theta+\dfrac{1}{2}\sin 2\theta\right]_0^{\pi/3}"
             r"=\dfrac{8\pi}{3}+2\sqrt{3}"
         ),
